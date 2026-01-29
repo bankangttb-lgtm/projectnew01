@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pink Minion + หิมะตก ❄️</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #a0d8ef; /* พื้นหลังสีฟ้าอ่อนเหมือนหิมะตก */
+      background: linear-gradient(to bottom, #a0d8ef, #e0f7fa);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* หิมะตกทั้งหน้า (CSS only) */
+    .snowflakes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* ไม่ให้หิมะบล็อกการคลิก */
+      z-index: 10; /* อยู่เหนือ Minion นิดหน่อย หรือปรับเป็น -1 ถ้าอยากให้อยู่ข้างหลัง */
+    }
+
+    .snowflake {
+      position: absolute;
+      color: #fff;
+      font-size: 1.2em; /* ขนาดหิมะ */
+      text-shadow: 0 0 5px rgba(0,0,0,0.3);
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite, shake ease-in-out infinite;
+    }
+
+    /* การตกจากบนลงล่าง */
+    @keyframes fall {
+      0% { top: -10%; opacity: 1; }
+      100% { top: 110%; opacity: 0.8; }
+    }
+
+    /* สั่นเล็กน้อยซ้ายขวาให้ดูเป็นธรรมชาติ */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(20px); } /* ปรับเลขนี้เพื่อความสั่นมาก/น้อย */
+    }
+
+    /* สร้างหิมะหลาย ๆ ชิ้น (random ตำแหน่ง ความล่าช้า ความเร็ว) */
+    .snowflake:nth-child(1)  { left: 10%; animation-duration: 12s, 4s; animation-delay: 0s, 0s; }
+    .snowflake:nth-child(2)  { left: 20%; animation-duration: 15s, 5s; animation-delay: 2s, 1s; font-size: 1.5em; }
+    .snowflake:nth-child(3)  { left: 30%; animation-duration: 10s, 3s; animation-delay: 4s, 0.5s; }
+    .snowflake:nth-child(4)  { left: 40%; animation-duration: 18s, 6s; animation-delay: 1s, 2s; font-size: 0.9em; }
+    .snowflake:nth-child(5)  { left: 50%; animation-duration: 14s, 4.5s; animation-delay: 3s, 1.5s; }
+    .snowflake:nth-child(6)  { left: 60%; animation-duration: 11s, 3.5s; animation-delay: 5s, 0s; font-size: 1.3em; }
+    .snowflake:nth-child(7)  { left: 70%; animation-duration: 16s, 5s; animation-delay: 0.5s, 2.5s; }
+    .snowflake:nth-child(8)  { left: 80%; animation-duration: 13s, 4s; animation-delay: 6s, 1s; font-size: 1.1em; }
+    .snowflake:nth-child(9)  { left: 90%; animation-duration: 17s, 5.5s; animation-delay: 2.5s, 0.8s; }
+    .snowflake:nth-child(10) { left: 15%; animation-duration: 19s, 6s; animation-delay: 7s, 3s; font-size: 1.4em; }
+    /* เพิ่มได้อีกตามชอบ โดย copy pattern ด้านบน แล้วเปลี่ยน left/duration/delay */
+
+    .minion {
+      position: relative;
+      width: 300px;
+      height: 420px;
+      z-index: 5; /* Minion อยู่เหนือพื้นหลัง แต่ใต้หิมะถ้า z-index หิมะสูงกว่า */
+    }
+
+    /* ส่วนที่เหลือเหมือนเดิม (หัว ตา ตัว ชุด แขน ขา) */
+    .head {
+      width: 260px;
+      height: 260px;
+      background: #ff99cc;
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+      left: 20px;
+      border: 8px solid #000;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .eye {
+      position: absolute;
+      width: 110px;
+      height: 130px;
+      background: #fff;
+      border: 8px solid #000;
+      border-radius: 50%;
+      top: 60px;
+      transition: transform 0.12s ease-out;
+      transform-origin: center center;
+    }
+
+    .eye.left  { left: 35px; }
+    .eye.right { left: 140px; }
+
+    .pupil {
+      width: 52px;
+      height: 70px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 30px;
+      left: 28px;
+      pointer-events: none;
+    }
+
+    .pupil::after {
+      content: "";
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 12px;
+      left: 18px;
+      box-shadow: 0 0 0 3px #ff69b4;
+    }
+
+    .mouth {
+      width: 140px;
+      height: 70px;
+      background: #c71585;
+      border-radius: 0 0 100px 100px;
+      position: absolute;
+      top: 170px;
+      left: 60px;
+      z-index: 1;
+    }
+
+    .mouth::before {
+      content: "";
+      width: 140px;
+      height: 40px;
+      background: #ff99cc;
+      position: absolute;
+      top: -20px;
+      left: 0;
+      border-radius: 50%;
+    }
+
+    .body {
+      width: 240px;
+      height: 220px;
+      background: #ff99cc;
+      position: absolute;
+      bottom: 0;
+      left: 30px;
+      border: 8px solid #000;
+      border-radius: 50% 50% 40% 40%;
+      box-sizing: border-box;
+    }
+
+    .overalls {
+      width: 220px;
+      height: 140px;
+      background: #c71585;
+      position: absolute;
+      bottom: 30px;
+      left: 40px;
+      border-radius: 30px 30px 0 0;
+      border: 8px solid #000;
+      border-bottom: none;
+      box-sizing: border-box;
+    }
+
+    .strap {
+      position: absolute;
+      width: 60px;
+      height: 120px;
+      background: #c71585;
+      border: 8px solid #000;
+      border-radius: 30px;
+      top: -80px;
+    }
+    .strap.left  { left: 20px; }
+    .strap.right { right: 20px; }
+
+    .button {
+      width: 28px;
+      height: 28px;
+      background: #ff69b4;
+      border: 5px solid #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .arm {
+      position: absolute;
+      width: 70px;
+      height: 140px;
+      background: #ff99cc;
+      border: 8px solid #000;
+      border-radius: 35px;
+      bottom: 80px;
+      z-index: -1;
+    }
+    .arm.left  { left: -30px; transform: rotate(-25deg); }
+    .arm.right { right: -30px; transform: rotate(25deg); }
+
+    .hand {
+      width: 60px;
+      height: 60px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .leg {
+      position: absolute;
+      width: 80px;
+      height: 100px;
+      background: #000;
+      bottom: -8px;
+      border-radius: 40px 40px 0 0;
+    }
+    .leg.left  { left: 60px; }
+    .leg.right { right: 60px; }
+
+    .shoe {
+      width: 110px;
+      height: 50px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- หิมะตก -->
+  <div class="snowflakes" aria-hidden="true">
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❄</div>
+    <!-- อยากให้หิมะเยอะกว่านี้ Copy <div class="snowflake">❄</div> เพิ่มได้เลย แล้วปรับ left/duration/delay ใน CSS -->
+  </div>
+
+  <!-- Minion -->
+  <div class="minion">
+    <div class="head">
+      <div class="eye left">
+        <div class="pupil"></div>
+      </div>
+      <div class="eye right">
+        <div class="pupil"></div>
+      </div>
+      <div class="mouth"></div>
+    </div>
+
+    <div class="body">
+      <div class="overalls">
+        <div class="strap left"><div class="button"></div></div>
+        <div class="strap right"><div class="button"></div></div>
+      </div>
+
+      <div class="arm left"><div class="hand"></div></div>
+      <div class="arm right"><div class="hand"></div></div>
+
+      <div class="leg left"><div class="shoe"></div></div>
+      <div class="leg right"><div class="shoe"></div></div>
+    </div>
+  </div>
+
+  <!-- JavaScript สำหรับตาแพนตามเมาส์ (เหมือนเดิม) -->
+  <script>
+    document.addEventListener('mousemove', (e) => {
+      const eyes = document.querySelectorAll('.eye');
+      eyes.forEach(eye => {
+        const rect = eye.getBoundingClientRect();
+        const eyeX = rect.left + rect.width / 2;
+        const eyeY = rect.top  + rect.height / 2;
+        const radian = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+        const angle = radian * (180 / Math.PI) * -1 + 270;
+        eye.style.transform = `rotate(${angle}deg)`;
+      });
+    });
+  </script>
+
+</body>
+</html>
